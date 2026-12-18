@@ -28,6 +28,24 @@ python feed.py
 - 現行データと同じくヘッダーと各行を RS で終え、最後は FS と NUL で閉じます。日時は UTC、降水確率の行数は発表に合わせます。
 - 2026年12月16日取得分で現行 gist と比較し、週間22地点すべてが一致しました。金沢は発表時刻が異なり短期予報と降水確率に差がありました。高知は同じ発表時刻で当日最高が gist 16℃、気象庁 17℃でした。原因は未確認で、気象庁の値を採用しています。朝夕の発表切り替え時は追加の実機確認が必要です。
 
+## 現在気温（current）
+
+Unity の温度計で地点の現在気温を正しく表示するため、`current.py` で気象庁アメダスの最新観測から各地点の気温を取り出し、`public/current` に出力します。`feed.py` と `weather` の内容には影響しません。
+
+```sh
+python current.py
+```
+
+- `https://www.jma.go.jp/bosai/amedas/data/latest_time.txt` で最新の観測時刻を取得し、`map/<観測時刻>.json` を1件取得します。全国分のデータから、locations.csv の station 列にある地点だけを出力します。
+- 形式は weather と同じ区切りで、最後は FS と NUL で閉じます。テーブルは次の2つです。
+  - `meta`（updated contact）：生成時刻（UTC）。contact は空欄です。
+  - `jma.go.jp/amedas`（officeCode name station date temp）：locations.csv の行順に22行。date は観測時刻（UTC）、temp は摂氏の文字列です（例 `14.2`、`-1.0`）。
+- 取得に失敗した場合は異常終了し、前回のファイルを残します。地点、気温要素、値のいずれかが無い場合は、その地点の temp を空欄にします。観測時刻が古いかどうかは判定しません。
+- アメダスの値の2番目の要素（品質を表すとみられる値）は意味を確認していません。0 以外でも気温をそのまま出力します。
+- Weather feed ワークフローで feed.py の後に実行し、Pages URL の末尾に `/current` を付けて取得します。current.py が失敗すると weather の配信も止まります。
+
 ## 出典
 
 [気象庁の天気予報](https://www.jma.go.jp/bosai/forecast/) の府県・週間予報 JSON、区域・観測所コード、天気コード表（TELOPS）を加工して作成しました。labels.json は同ページの短い日本語表記を抽出したものです。[気象庁ホームページの利用について](https://www.jma.go.jp/jma/kishou/info/coment.html) を参照してください。
+
+[気象庁のアメダス](https://www.jma.go.jp/bosai/amedas/) の最新観測 JSON も加工して使用しています。
