@@ -17,7 +17,7 @@ python feed.py
 
 1. このディレクトリの中身を隠しファイルごと新規 GitHub リポジトリのルートに置きます。Pages を一般公開できるリポジトリを使います。
 2. Settings → Pages → Source で GitHub Actions を選択します。Actions の Weather feed を既定ブランチで手動実行し、github-pages 成果物の weather を確認します。初期状態ではデプロイしません。
-3. Settings → Secrets and variables → Actions → Variables にリポジトリ変数 `WEATHER_ENABLED` を値 `true` で追加し、既定ブランチで再度手動実行します。以降は毎時17分に実行を予約します。GitHub 側の遅延や公開リポジトリの長期無操作による定期実行の停止に注意してください。
+3. Settings → Secrets and variables → Actions → Variables にリポジトリ変数 `WEATHER_ENABLED` を値 `true` で追加し、既定ブランチで再度手動実行します。以降は毎時7分・27分・47分（20分間隔）に実行を予約します。main の配信スクリプト、地点・ラベルのデータ、pages.yml を変更したときも実行します。GitHub 側の遅延や公開リポジトリの長期無操作による定期実行の停止に注意してください。
 4. デプロイ結果の Pages URL 末尾に `/weather` を付け、GET でファイルを確認します。例は `https://<owner>.github.io/<repository>/weather` です。Unity のテスト用コピーで Runtime/weatherPanel.prefab の url だけを変更し、VRChat でのロード、更新時刻、全地点のボタン、降水確率と週間表示を確認してから本番に反映してください。Parser.cs と weatherPanel.cs は変更不要です。
 5. 停止時は変数を削除します。既存の Pages 配信は残ります。元の配信が復旧している場合は prefab の url を元の gist に戻せます。
 
@@ -43,6 +43,10 @@ python current.py
 - 取得に失敗した場合は異常終了し、前回のファイルを残します。地点、気温要素、値のいずれかが無い場合は、その地点の temp を空欄にします。観測時刻が古いかどうかは判定しません。
 - アメダスの値の2番目の要素（品質を表すとみられる値）は意味を確認していません。0 以外でも気温をそのまま出力します。
 - Weather feed ワークフローで feed.py の後に実行し、Pages URL の末尾に `/current` を付けて取得します。current.py が失敗すると weather の配信も止まります。
+
+## 更新が遅れているとき
+
+温度計は観測から4時間を超えたデータを受け付けません。予約時刻は実行を保証しないため、[Weather feed の実行履歴](https://github.com/rieep3030/nsWeatherFeed/actions/workflows/pages.yml) で実際の開始時刻と build・deploy の結果を確認してください。実行が途切れた場合は Run workflow で main を指定して再生成できます。公開後は /current の meta.updated と各地点の date を確認してください。
 
 ## 出典
 
