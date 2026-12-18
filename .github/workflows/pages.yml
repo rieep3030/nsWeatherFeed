@@ -1,8 +1,17 @@
 name: Weather feed
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'feed.py'
+      - 'current.py'
+      - 'locations.csv'
+      - 'labels.json'
   schedule:
-    - cron: '17 * * * *'
+    # Leave several chances to refresh before the thermometer's 4-hour cutoff.
+    - cron: '7,27,47 * * * *'
 
 permissions:
   contents: read
