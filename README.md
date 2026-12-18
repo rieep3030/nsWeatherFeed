@@ -28,7 +28,7 @@ python feed.py
 - 現行データと同じくヘッダーと各行を RS で終え、最後は FS と NUL で閉じます。日時は UTC、降水確率の行数は発表に合わせます。
 - 2026年12月16日取得分で現行 gist と比較し、週間22地点すべてが一致しました。金沢は発表時刻が異なり短期予報と降水確率に差がありました。高知は同じ発表時刻で当日最高が gist 16℃、気象庁 17℃でした。原因は未確認で、気象庁の値を採用しています。朝夕の発表切り替え時は追加の実機確認が必要です。
 
-## 現在気温（current）
+## 現在気温（current）2026-12-18追加
 
 Unity の温度計で地点の現在気温を正しく表示するため、`current.py` で気象庁アメダスの最新観測から各地点の気温を取り出し、`public/current` に出力します。`feed.py` と `weather` の内容には影響しません。
 
@@ -49,3 +49,7 @@ python current.py
 [気象庁の天気予報](https://www.jma.go.jp/bosai/forecast/) の府県・週間予報 JSON、区域・観測所コード、天気コード表（TELOPS）を加工して作成しました。labels.json は同ページの短い日本語表記を抽出したものです。[気象庁ホームページの利用について](https://www.jma.go.jp/jma/kishou/info/coment.html) を参照してください。
 
 [気象庁のアメダス](https://www.jma.go.jp/bosai/amedas/) の最新観測 JSON も加工して使用しています。
+
+---
+
+_Created by ClaudeCode&Codex <3_
